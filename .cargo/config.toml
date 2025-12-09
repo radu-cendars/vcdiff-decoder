@@ -1,0 +1,47 @@
+# Cargo configuration for vcdiff-decoder
+# This file configures build settings for different targets
+
+# WebAssembly with SIMD support
+[target.wasm32-unknown-unknown]
+rustflags = ["-C", "target-feature=+simd128"]
+
+# x86_64 native builds - enable all modern CPU features for maximum performance
+[target.x86_64-unknown-linux-gnu]
+rustflags = ["-C", "target-cpu=native"]
+
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-cpu=native"]
+
+[target.x86_64-apple-darwin]
+rustflags = ["-C", "target-cpu=native"]
+
+# ARM64/aarch64 builds - enable all features
+[target.aarch64-unknown-linux-gnu]
+rustflags = ["-C", "target-cpu=native"]
+
+[target.aarch64-apple-darwin]
+rustflags = ["-C", "target-cpu=native"]
+
+# Build configuration
+[build]
+# Uncomment to set a default target
+# target = "wasm32-unknown-unknown"
+
+# Release profile optimizations
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+# WASM-specific release profile (smaller size)
+[profile.release-wasm]
+inherits = "release"
+opt-level = "z"  # Optimize for size
+
+# Benchmark profile
+[profile.bench]
+opt-level = 3
+lto = true
+codegen-units = 1
